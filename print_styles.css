@@ -1,0 +1,589 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f0f0;
+    font-size: 10px; /* Adjusted base font size to match image more closely */
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ccc;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    background-color: #701510; /* Brown background for header */
+    color: #fff;
+    padding: 10px;
+    padding-bottom: 0px;
+}
+th.medida-externa-rojo-print-final { 
+  color: red !important; 
+  
+}
+
+.logo-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center logo and text */
+    text-align: center;
+}
+
+.logo {
+    max-width: 210px; /* Adjusted logo size */
+    max-height: 100%;
+}
+.empacando {
+    font-size: 0.8em;
+    font-style: italic;
+    margin-top: 2px;
+    color: #f0e68c; /* Light yellow for tagline */
+}
+
+
+.proforma-info {
+    flex: 1;
+    text-align: left;
+    background-color: white;
+    margin: 4px 4px;
+
+}
+
+.proforma-title {
+    background-color: #fff;
+    color: #701510; /* Orange-brown color for title */
+    padding: 20px 0px;
+    text-align: center;
+    font-size: 1.7em; /* Increased font size */
+    margin-bottom: 8px;
+    border-bottom: 4px solid #751510;
+    
+
+}
+.contact-info {
+    padding: 2px 18px;
+}
+
+.contact-info p {
+    margin: 3px 0;
+    font-size: 1.3em; /* Smaller font for contact details */
+    display: flex;
+    align-items: center;
+    line-height: 1.5em;
+}
+.contact-info .icon {
+    margin-right: 5px;
+    color: #FFD700; /* Gold color for icons */
+}
+.contact-info p span{
+    color: black;
+}
+
+
+.customer-details {
+    display: flex;
+    gap: 2%;
+    /* justify-content: space-between; */ /* Lo quitaste, está bien si no necesitas espacio entre .details-left y .details-right */
+    margin-bottom: 15px;
+    padding: 10px; 
+    border: 4px solid #701510;
+    /* El background-color aquí es menos relevante si los .detail-item siempre tendrán fondo */
+    /* background-color: #FFF8DC; */ 
+}
+
+/* Columnas .details-left y .details-right */
+.customer-details > div { /* Esto es para .details-left y .details-right */
+    flex: 1;
+    width: 48%; /* O flex: 1; si quieres que compartan el espacio equitativamente */
+    /* Si quitaste justify-content: space-between del padre, 
+       puedes añadir un pequeño margen entre ellas si es necesario: */
+    /* &:not(:last-child) { margin-right: 4%; } /* 48% + 4% + 48% = 100% */
+    display: flex;
+    flex-direction: column;
+     /* Sin espacio entre las barras de la cebra */
+}
+
+/* Cada "fila" o "caja" de detalle */
+.detail-item {
+    display: flex;        
+    align-items: center; 
+    /* width: 100%; */ /* Ya no es estrictamente necesario si el padre .details-left/.right controla el ancho total y este es un flex item */
+    padding: 6px 10px;   /* Padding INTERNO. El fondo se aplicará aquí. */
+    box-sizing: border-box; 
+    /* No margin-bottom aquí si gap en el padre es 0 y quieres que se toquen */
+}
+
+/* Estilo Cebra aplicado a .detail-item */
+.details-left .detail-item:nth-child(odd),
+.details-right .detail-item:nth-child(odd) {
+    background-color: #f8f0e0; /* Color A */
+}
+
+.details-left .detail-item:nth-child(even),
+.details-right .detail-item:nth-child(even) {
+    background-color: #ffffff; /* Color B (blanco) */
+}
+
+/* Estilos para la etiqueta y el valor DENTRO del .detail-item */
+.detail-item label {
+    font-weight: bold;
+    margin-right: 8px; 
+    flex-basis: 120px; 
+    flex-shrink: 0;    
+    font-size: 1.09em;  
+    color: #701510;
+    text-align: right;
+    background-color: transparent; /* Asegurar transparencia */
+     /* Cambiado de right para que se alinee con el borde izquierdo de su espacio */
+}
+
+.details-right,
+.details-left { /* Esta regla estaba fuera de lugar o era para otro propósito */
+    text-align: left;
+}
+
+
+.detail-item span.value {
+    flex-grow: 1;       
+    text-align: left;
+    background-color: transparent; /* Asegurar transparencia */
+    min-width: 0; /* Ayuda a flex-grow a funcionar correctamente si el contenido es largo */
+}
+.customer-details .detail-item span.value {
+    flex-grow: 1;
+    text-align: left;
+    color: #701510; /* EJEMPLO: Azul para los datos ingresados. ¡Elige el color que quieras! */
+    /* background-color: #f0f0f0; */ /* Opcional: un fondo ligero si quieres resaltarlos más */
+    padding: 2px 4px; /* Un poco de padding si tienen fondo */
+    font-weight: bold; /* O 'bold' si quieres que también estén en negrita */
+    font-size: 1.09em;
+}
+
+/* Inputs en tu index.html principal */
+.customer-details .detail-item input[type="text"],
+.customer-details .detail-item input[type="tel"] {
+    flex-grow: 1; 
+    padding: 4px; 
+    border: 1px solid #ccc; 
+    font-size: 0.85em;
+    box-sizing: border-box;
+    background-color: transparent !important; /* Para que se vea el fondo del .detail-item */
+    color: #333; /* Asegurar que el texto sea visible */
+    min-width: 0; /* Ayuda con flex-grow */
+}
+.items-table {
+    margin-bottom: 15px;
+}
+
+.items-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.items-table th,
+.items-table td {
+    border: 5px solid #fff;
+    padding: 5px;
+    text-align: left;
+    background-color: #f8f0e0;
+}
+
+.items-table th {
+    background-color: #f2be5b; /* Light grey for table headers */
+    font-weight: bold;
+    text-align: center;
+    
+}
+.items-table thead tr:first-child th {
+    background-color: #f2be5b; /* Orange-brown for main headers */
+    font-size: 1.2em;
+}
+.items-table thead tr:nth-child(2) th {
+    background-color: #f2be5b; /* Wheat for sub-headers */
+    color: #701510;
+    
+}
+.items-table thead tr:nth-child(2){
+    font-size: 1.2em;
+}
+
+.items-table thead tr:first-child th:nth-child(1),
+.items-table thead tr:first-child th:nth-child(2),
+.items-table thead tr:first-child th:nth-child(4),
+.items-table thead tr:first-child th:nth-child(5){
+    color: #701510;
+    font-size: 1.2em;
+}
+
+.items-table td:nth-child(1) {width: 8%;}
+.items-table td:nth-child(3) {width: 8%;}
+.items-table td:nth-child(4) {width: 8%;}
+.items-table td:nth-child(5) {width: 8%;}
+.items-table td:nth-child(6) {width: 12px;}
+.items-table td:nth-child(7) 
+{
+    text-align: right;
+}
+.items-table td:nth-child(2) { /* Descripcion */
+    text-align: left;
+}
+
+#print-items-tbody td {
+  color: #701510; /* Cambia este valor al color que desees, ej: 'black', '#FF0000' (rojo) */
+  font-size: 1.2em; /* Cambia este valor al tamaño que desees, ej: '12px', '0.8em' */
+  font-weight: bold;
+}
+
+/* Estilos específicos para las celdas numéricas (Cantidad, P.U., Importe, Medidas) */
+#print-items-tbody td.num {
+  color: #701510; /* Un color ligeramente diferente para números si quieres */
+  font-size: 1.2em; /* Mismo tamaño o uno específico para números */
+  text-align: center; /* Generalmente los números se alinean a la derecha */
+  font-weight: bold;
+}
+
+/* cuadros del total */
+.totals {
+    margin-bottom: 15px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Align items to the right */
+    vertical-align: top;
+}
+
+.total-item {
+    display: flex;
+    justify-content: space-between;
+    flex: 1; /* Adjust width as needed */
+    padding: 4px 8px;
+    margin-bottom: 3px;
+    font-weight: bold;
+    width: 20%;
+    
+}
+.total-item span {
+    padding-top: 5px;
+    text-align: center;
+    color: #701510;
+    background-color: #f2be5b;
+    font-size: 1.2em;
+    
+
+}
+#print-subtotal {
+
+}
+.total-item span:first-child {
+    text-align: center;
+    margin-right: 10px;
+    width: 100%;
+
+}
+.total-item span:last-child {
+    text-align: center;
+    flex-grow: 1;
+    background-color: #f8f0e0; /* Grey background for amount */
+    padding: 4px;
+    width: 40%;
+
+}
+
+.total-final {
+    color: #701510;
+}
+.total-final span:last-child {
+    background-color: #f8f0e0; /* Match parent background */
+    color: #701510;
+
+}
+/*  */
+
+.conditions {
+    background-color: #f8f0e0; /* Orange-brown background */
+    color: #701510;
+    padding: 10px 15px;
+    font-size: 0.8em;
+    border: #701510 solid 4px;
+}
+
+.conditions h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.8em;
+    
+}
+
+.conditions ul {
+    list-style: disc;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.conditions li {
+    margin-bottom: 4px;
+    line-height: 1.4;
+    font-size: 1.6em;
+    font-weight: bold;
+}
+    .totals-grid-layout {
+        display: grid;
+        /* Define 7 columnas para que coincidan con la tabla de ítems:
+           Col 1 (Cantidad), Col 2 (Descripción), Col 3 (Ancho), Col 4 (Largo),
+           Col 5 (Alto), Col 6 (P.U.), Col 7 (Importe)
+        */
+        grid-template-columns: 8fr 42fr 10fr 10fr 10fr 15fr 15fr; /* AJUSTA ESTAS PROPORCIONES */
+        width: 100%; /* Para que ocupe el ancho de la tabla de ítems */
+        margin-top: 15px; /* Espacio sobre los totales */
+        row-gap: 3px; /* Espacio vertical entre las filas de totales */
+    }
+
+    .totals-grid-layout .total-item {
+        /* Hacemos que los hijos directos del .total-item sean los que se coloquen en el grid.
+           Esto es útil si cada total-item no representa una fila completa del grid por sí mismo,
+           sino que sus hijos (los spans y divs vacíos) son los ítems del grid.
+           Si cada .total-item es una fila del grid, no necesitarías display: contents.
+           Pero con la estructura HTML sugerida, sí. */
+        display: contents; 
+    }
+        .totals .total-item span:last-child {
+        background-color: #f8f0e0 !important;
+         color: #701510 !important;
+         width: auto;
+         margin-right: 5px;
+         
+    }
+
+    /* Estilo para los divs vacíos que actúan como espaciadores */
+    .totals-grid-layout .total-item > div {
+        /* Estos ocupan las primeras 4 columnas y no necesitan contenido visible */
+        padding: 6px 37px; /* Similar al padding de tus celdas de tabla */
+        /* border: 1px dashed #eee; /* Descomenta para depurar alineación */
+    }
+
+    .totals-grid-layout .total-item .total-label {
+        /* La etiqueta "SUBTOTAL S/.", etc. debe empezar en la 5ta columna (Alto)
+           y ocupar el espacio de las columnas "Alto" y "P.U." */
+        grid-column: 6 / span 2; /* Comienza en la línea de grid 5, ocupa 2 columnas */
+        text-align: center;
+        padding: 4px; /* Ajusta el padding como en tus celdas */
+        font-weight: bold;
+        -webkit-print-color-adjust: exact !important; /* Para imprimir fondos/colores */
+        print-color-adjust: exact !important;
+    }
+
+
+    .totals-grid-layout .total-item .total-value {
+        /* El valor numérico debe estar en la 7ma columna (Importe) */
+        grid-column: 8 / span 1; /* Comienza en la línea de grid 7, ocupa 1 columna */
+        text-align: right;
+        align-items: right;
+        padding: 4px; /* Ajusta el padding */
+        padding-right: 15px;
+        font-weight: bold;
+        border-left: #fff solid 5px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        
+    }
+    #print-total, #print-igv, #print-subtotal {
+        padding-left: 10px;
+       
+    }
+
+
+
+
+
+
+@media print {
+    /* Para asegurar que el navegador intente imprimir los colores de fondo y las imágenes */
+    body,
+    .container, /* O el selector de tu contenedor principal en proforma_template.html */
+    header, /* El header de tu proforma_template.html */
+    .customer-details,
+    .customer-details .detail-item,
+    .items-table table,
+    .items-table th,
+    .items-table td,
+    .totals,
+    .total-item,
+    .conditions,
+    .pi-section /* Si observaciones tiene fondo */
+    /* ...Añade aquí cualquier otro selector específico que tenga un fondo que quieras imprimir... */
+    {
+        -webkit-print-color-adjust: exact !important; /* Para Chrome, Safari, Edge */
+        print-color-adjust: exact !important;         /* Estándar, Firefox */
+    }
+
+    /* ADEMÁS, asegúrate de que los colores de fondo estén definidos DENTRO de @media print
+       si quieres que sean específicos para la impresión o para garantizar que se apliquen.
+       El !important ayuda a forzarlo sobre los estilos por defecto del navegador para impresión. */
+
+    header { /* Selector del header en proforma_template.html */
+        background-color: #701510 !important; /* El color de fondo que quieres que se imprima */
+        color: #fff !important; /* Asegura que el texto sea legible sobre el fondo */
+    }
+
+    .proforma-title { /* El título dentro del header */
+        background-color: #fff !important;
+        color: #701510 !important;
+        border-bottom: 4px solid #751510 !important;
+    }
+    th.medida-externa-rojo-print-final { 
+  color: red !important; 
+  
+}
+.items-table thead tr:first-child th.medida-externa-rojo-print-final,
+th#print-header-medidas-tipo.medida-externa-rojo-print-final { 
+    color: red !important; 
+    /* background-color: #D2691E; /* Mantener el fondo si quieres */
+}
+/* Para el color de internas */
+.items-table thead tr:first-child th#print-header-medidas-tipo { /* Estilo base o para internas */
+     /* background-color: #D2691E; */
+     /* color: white;  /* Si el color por defecto es blanco sobre naranja */
+}
+    .customer-details {
+        border: 4px solid #701510 !important;
+    }
+
+    .details-left .detail-item:nth-child(odd),
+    .details-right .detail-item:nth-child(odd) {
+        background-color: #f8f0e0 !important; /* Tu color para filas/items impares */
+    }
+
+    .details-left .detail-item:nth-child(even),
+    .details-right .detail-item:nth-child(even) {
+        background-color: #ffffff !important; /* Tu color para filas/items pares (si es blanco, igual es bueno definirlo) */
+    }
+    
+    .items-table thead tr:first-child th {
+        background-color: #f2be5b !important; /* Fondo para los encabezados principales de la tabla */
+        color: #701510 !important;
+    }
+    .items-table thead tr:nth-child(2) th {
+        background-color: #f2be5b !important; /* Fondo para los sub-encabezados (ANCHO, LARGO, ALTO) */
+        color: #701510 !important;
+    }
+
+    .items-table td {
+        background-color: #f8f0e0 !important; /* Fondo general para celdas de datos si lo tienes */
+        border: 5px solid #fff !important; /* Si las quieres con borde blanco también en impresión */
+    }
+    .items-table th{
+        color: #701510;
+    }
+    
+    /* Si tienes celdas con colores de fondo específicos para zebra striping u otros */
+    /* .items-table tbody tr:nth-child(odd) td {
+        background-color: #tu_color_impar !important;
+    }
+    .items-table tbody tr:nth-child(even) td {
+        background-color: #tu_color_par !important;
+    } */
+
+    .totals .total-item span:first-child {
+        background-color: #f2be5b !important;
+        color: #701510 !important;
+    }
+    .totals .total-item span:last-child {
+        background-color: #f8f0e0 !important;
+         color: #701510 !important;
+         width: auto;
+         margin-right: 5px;
+    }
+
+    .conditions {
+        background-color: #f8f0e0 !important;
+        color: #701510 !important;
+        border: 4px solid #701510 !important; /* Ajusta el grosor del borde si es necesario */
+    }
+    .conditions li {
+    margin-bottom: 4px;
+    line-height: 1.4;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+.total-item span {
+    padding-top: 5px;
+    text-align: center;
+    color: #701510;
+    background-color: #f2be5b;
+    font-size: 1.0em;
+    
+
+}
+    .totals-grid-layout {
+        display: grid;
+        /* Define 7 columnas para que coincidan con la tabla de ítems:
+           Col 1 (Cantidad), Col 2 (Descripción), Col 3 (Ancho), Col 4 (Largo),
+           Col 5 (Alto), Col 6 (P.U.), Col 7 (Importe)
+        */
+        grid-template-columns: 8fr 42fr 10fr 10fr 10fr 15fr 15fr; /* AJUSTA ESTAS PROPORCIONES */
+        width: 100%; /* Para que ocupe el ancho de la tabla de ítems */
+        margin-top: 15px; /* Espacio sobre los totales */
+        row-gap: 3px; /* Espacio vertical entre las filas de totales */
+    }
+
+    .totals-grid-layout .total-item {
+        /* Hacemos que los hijos directos del .total-item sean los que se coloquen en el grid.
+           Esto es útil si cada total-item no representa una fila completa del grid por sí mismo,
+           sino que sus hijos (los spans y divs vacíos) son los ítems del grid.
+           Si cada .total-item es una fila del grid, no necesitarías display: contents.
+           Pero con la estructura HTML sugerida, sí. */
+        display: contents; 
+    }
+
+    /* Estilo para los divs vacíos que actúan como espaciadores */
+    /* Estilo para los divs vacíos que actúan como espaciadores */
+    .totals-grid-layout .total-item > div {
+        /* Estos ocupan las primeras 4 columnas y no necesitan contenido visible */
+        padding: 6px 35px; /* Similar al padding de tus celdas de tabla */
+        /* border: 1px dashed #eee; /* Descomenta para depurar alineación */
+    }
+
+    .totals-grid-layout .total-item .total-label {
+        /* La etiqueta "SUBTOTAL S/.", etc. debe empezar en la 5ta columna (Alto)
+           y ocupar el espacio de las columnas "Alto" y "P.U." */
+        grid-column: 6 / span 2; /* Comienza en la línea de grid 5, ocupa 2 columnas */
+        text-align: center;
+        padding: 4px; /* Ajusta el padding como en tus celdas */
+        font-weight: bold;
+        -webkit-print-color-adjust: exact !important; /* Para imprimir fondos/colores */
+        print-color-adjust: exact !important;
+    }
+
+
+    .totals-grid-layout .total-item .total-value {
+        /* El valor numérico debe estar en la 7ma columna (Importe) */
+        grid-column: 8 / span 1; /* Comienza en la línea de grid 7, ocupa 1 columna */
+        text-align: center;
+        padding: 4px; /* Ajusta el padding */
+        padding-right: 15px;
+        font-weight: bold;
+        border-left: #fff solid 5px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+       
+    }
+        #print-total, #print-igv, #print-subtotal {
+        padding-left: 10px;
+       
+    }
+
+
+
+    /* Asegúrate de que CUALQUIER elemento al que le hayas puesto un background-color
+       y quieras que se imprima, esté listado arriba o tenga un selector que lo cubra
+       dentro del bloque @media print con la propiedad print-color-adjust. */
+}

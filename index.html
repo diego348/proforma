@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proforma INKA CARTON</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="estilos.css">
+    </head>
+<body>
+    <div class="proforma-container">
+        <header class="proforma-header">
+        <div class="logo-container">
+            <div class="logo-placeholder" id="print-nombre-empresa">INKA CARTÓN</div>
+            <p class="print-only-block"><strong>RUC:</strong> TU_RUC_AQUI</p>
+            <p class="print-only-block"><strong>Dirección:</strong> TU_DIRECCION_AQUI</p>
+        </div>
+        <div class="proforma-title-number">
+            <h1>PROFORMA</h1>
+            <p><strong></strong> <span id="proforma-number-screen"></span><span id="print-proforma-numero" class="print-only-text"></span></p>
+            <p class="print-only-block"><strong>Fecha:</strong> <span id="print-proforma-fecha"></span></p>
+        </div>
+        </header>
+
+        <section class="client-details">
+            <div class="form-row">
+            <div class="form-group">
+                <label for="razon-social">Razón Social:</label>
+                
+                <div class="autocomplete-wrapper"> 
+                    <input type="text" id="razon-social" name="razon-social" maxlength="100" autocomplete="off">
+                    <div id="razon-social-sugerencias" class="sugerencias-dropdown"></div>
+                </div>
+
+            </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombre-cliente" class="screen-only-label">NOMBRE</label>
+                    <input type="text" id="nombre-cliente" name="nombre-cliente" class="screen-only-input" >
+                    <span id="print-nombre-cliente" class="print-only-text"></span>
+                </div>
+            </div>
+            <div class="form-row">
+            <div class="form-group form-group-inline">
+                <label for="celular-cliente" class="screen-only-label">CELULAR</label>
+                <input type="tel" id="celular-cliente" name="celular-cliente" class="screen-only-input" maxlength="9">
+                </div>
+            <div class="form-group form-group-inline">
+                <label for="ruc-cliente" class="screen-only-label">RUC</label>
+                <input type="text" id="ruc-cliente" name="ruc-cliente" class="screen-only-input" maxlength="11">
+                </div>
+            </div>
+            <div class="form-row-center" style="margin-top: 10px; margin-bottom: 0;">
+        <button type="button" id="guardar-cliente-btn" class="button-secondary">Guardar Cliente</button>
+    </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="item-details-form">
+    <h3>Detalles del Ítem Principal</h3>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="item-cantidad">CANTIDAD</label>
+            <input type="number" id="item-cantidad" name="item-cantidad" max="99999">
+        </div>
+        <div class="form-group">
+            <label for="item-modelo">MODELO</label>
+            <select id="item-modelo" name="item-modelo">
+                <option value="CTE" selected>CTE</option>
+                <option value="T.T">T.T</option>
+                <option value="TPG">TPG</option>
+                <option value="TQ">TQ</option>
+                <option value="TCP">TCP</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="item-material">MATERIAL:</label>
+            <select id="item-material" name="item-material">
+                <option value="M1" selected>M1</option> <option value="M2">M2</option>
+                <option value="M3N">M3N</option>
+                <option value="M3I">M3I</option>
+                <option value="M4N">M4N</option>
+                <option value="M4I">M4I</option>
+                <option value="MSB">MSB</option>
+                <option value="MSB2">MSB2</option>
+                <option value="MSB3">MSB3</option>
+                <option value="MDC">MDC</option>
+                <option value="MDC2">MDC2</option>
+                <option value="MDC3">MDC3</option>
+                <option value="MTP">MTP</option>
+                <option value="MMM">MMM</option>
+                <option value="MMI">MMI</option>
+                <option value="MMB">MMB</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row centered-radios">
+        <fieldset class="form-group radio-group">
+            <legend class="sr-only">Tipo de Medida</legend>
+            <div>
+                <input type="radio" id="medidas-internas" name="tipo-medida" value="internas" checked>
+                <label for="medidas-internas">MEDIDAS INTERNAS</label>
+            </div>
+            <div>
+                <input type="radio" id="medidas-externas" name="tipo-medida" value="externas">
+                <label for="medidas-externas">MEDIDAS EXTERNAS</label>
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="item-ancho">ANCHO (cm)</label>
+            <input type="number" id="item-ancho" name="item-ancho" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+            <label for="item-largo">LARGO (cm)</label>
+            <input type="number" id="item-largo" name="item-largo" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+            <label for="item-alto">ALTO (cm)</label>
+            <input type="number" id="item-alto" name="item-alto" min="0" step="0.1">
+        </div>
+    </div>
+
+    <hr class="subsection-divider">
+
+    <div class="form-row">
+        <div class="form-group options-group" style="flex-basis: calc(50% - 7.5px);"> <div class="form-group checkbox-group-legend">
+                <input type="checkbox" id="toggle-impresion" name="toggle-impresion">
+                <label for="toggle-impresion">CON IMPRESIÓN</label>
+            </div>
+            <div id="impresion-details" class="conditional-content">
+                <div class="form-group">
+                    <label for="impresion-lados">LADOS</label>
+                    <select id="impresion-lados" name="impresion-lados">
+                        <option value="">Seleccione lados...</option> <option value="2">2 lados</option>
+                        <option value="3">3 lados</option>
+                        <option value="4">4 lados</option>
+                    </select>
+                </div>
+                <div class="form-row"> <div class="form-group">
+                        <label for="impresion-cantidad">CANTIDAD DE COLORES</label>
+                        <select id="impresion-cantidad" name="impresion-cantidad">
+                            <option value="" selected>Seleccione cantidad...</option> <option value="1">1 color</option>
+                            <option value="2">2 colores</option>
+                            <option value="3">3 colores</option>
+                        </select>
+                    </div>
+                <div class="form-group">
+                    <label for="impresion-color">COLOR</label>
+                    <select id="impresion-color" name="impresion-color">
+                        <option value="">Seleccione cantidad de colores primero...</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group options-group" style="flex-basis: calc(50% - 7.5px);"> <div class="form-group checkbox-group-legend">
+                <input type="checkbox" id="toggle-separadores" name="toggle-separadores">
+                <label for="toggle-separadores">CON SEPARADORES</label>
+            </div>
+            <div id="separadores-details" class="conditional-content">
+                <div class="form-row"> <div class="form-group">
+                        <label for="separadores-unidades">UNIDADES</label>
+                    <div class="form-group"> <label for="separadores-unidades">Unidades:</label>
+                        <select id="separadores-unidades" class="form-control" disabled>
+                            </select>
+                    </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="separadores-altura">ALTURA</label>
+                        <select id="separadores-altura" name="separadores-altura">
+                            <option value="1/2 altura">1/2 altura</option>
+                            <option value="3/4 altura">3/4 altura</option>
+                            <option value="4/4 altura">4/4 altura</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group" style="width: 100%;">
+            <label for="item-detalle-adicional">DETALLE ADICIONAL DEL ÍTEM (Opcional)</label>
+            <input type="text" id="item-detalle-adicional" name="item-detalle-adicional" placeholder="">
+        </div>
+    </div>
+    
+    <div class="form-row" style="align-items: flex-end;"> 
+                <div class="form-group" style="flex-grow: 1;"> <label for="item-precio-unitario">PRECIO UNITARIO</label>
+            <input type="number" id="item-precio-unitario" name="item-precio-unitario" min="0" step="0.001" placeholder="0.000" class="screen-only-input" required>
+            <span id="print-item-precio-unitario" class="print-only-text"></span>
+        </div>
+        <div class="form-group" style="flex-grow: 2;"> <button type="button" id="add-item-button" class="button-primary" style="width: auto; margin-top:20px;">AGREGAR ITEM OK</button>
+        </div>
+
+    </div>
+
+</section>
+
+        <hr class="section-divider">
+        
+        <section id="added-items-section">
+            <h3>Items Agregados a la Proforma:</h3>
+            <div class="items-table-container">
+                <table id="proforma-items-table">
+                <thead>
+                    <tr>
+                        <th>CANT.</th>
+                        <th>DESCRIPCIÓN</th>
+                        <th>MODELO</th>
+                        <th>MATERIAL</th>
+                        <th colspan="3" id="header-medidas">MEDIDAS (CM)</th> <th>IMPRESIÓN</th>
+                        <th>SEPARADORES</th>
+                        <th>DETALLE ADICIONAL</th>
+                        <th>P. UNIT.</th>
+                        <th>TOTAL</th>
+                        <th>ACCIÓN</th>
+                    </tr>
+                    <tr class="sub-header-medidas">
+                        <td colspan="4"></td> <td>ANCHO</td>
+                        <td>LARGO</td>
+                        <td>ALTO</td>
+                        <td colspan="6"></td> </tr>
+                </thead>
+                    <tbody id="proforma-items-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <hr class="section-divider">
+
+        <section class="additional-costs">
+            <h3>Costos Adicionales</h3>
+            <div class="additional-item">
+                <input type="checkbox" id="add-bastidor" name="add-bastidor">
+                <label for="add-bastidor">BASTIDOR PARA SERIGRAFIA</label>
+                <div class="additional-fields">
+                    <label for="bastidor-cantidad">CANTIDAD</label>
+                    <input type="number" id="bastidor-cantidad" name="bastidor-cantidad" min="0">
+                    <label for="bastidor-precio">PRECIO</label>
+                    <input type="number" id="bastidor-precio" name="bastidor-precio" min="0" step="0.01">
+                </div>
+            </div>
+            <div class="additional-item">
+                <input type="checkbox" id="add-cliche" name="add-cliche">
+                <label for="add-cliche">CLICHE PARA FLEXOGRAFIA</label>
+                <div class="additional-fields">
+                    <label for="cliche-cantidad">CANTIDAD</label>
+                    <input type="number" id="cliche-cantidad" name="cliche-cantidad" min="0">
+                    <label for="cliche-precio">PRECIO</label>
+                    <input type="number" id="cliche-precio" name="cliche-precio" min="0" step="0.01">
+                </div>
+            </div>
+            <div class="additional-item">
+                <input type="checkbox" id="add-traslado" name="add-traslado">
+                <label for="add-traslado">SERVICIO DE TRASLADO</label>
+                <div class="additional-fields">
+                    <label for="traslado-precio">PRECIO</label>
+                    <input type="number" id="traslado-precio" name="traslado-precio" min="0" step="0.01">
+                </div>
+            </div>
+                        <div class="additional-item">
+                <input type="checkbox" id="add-troquel" name="add-troquel">
+                <label for="add-troquel">TROQUEL PLANO</label>
+                <div class="additional-fields">
+                    <label for="troquel-cantidad">CANTIDAD</label>
+                    <input type="number" id="troquel-cantidad" name="troquel-cantidad" min="0">
+                    <label for="troquel-precio">PRECIO</label>
+                    <input type="number" id="troquel-precio" name="troquel-precio" min="0" step="0.01">
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="summary-options">
+            <h3>Opciones Finales</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tiempo-entrega" class="screen-only-label">TIEMPO DE ENTREGA (DÍAS)</label>
+                    <input type="number" id="tiempo-entrega" name="tiempo-entrega" placeholder="Ej: 7" min="0" max="99" class="screen-only-input">
+                    <p class="print-only-block"><strong>Tiempo de Entrega:</strong> <span id="print-tiempo-entrega"></span></p>
+                </div>
+                <div class="form-group">
+                    <label for="lugar-entrega" class="screen-only-label">LUGAR DE ENTREGA</label>
+                    <select id="lugar-entrega" name="lugar-entrega" class="screen-only-input">
+                        <option value="" selected>Seleccione lugar...</option>
+                        <option value="TODO LIMA METROP.">TODO LIMA METROP.</option>
+                        <option value="AVENIDA MEXICO 1960">AVENIDA MEXICO 1960</option>
+                        <option value="AGENCIA">AGENCIA</option>
+                    </select>
+                    <p class="print-only-block"><strong>Lugar de Entrega:</strong> <span id="print-lugar-entrega"></span></p>
+                </div>
+                <div class="form-group checkbox-final-option screen-only-block">
+                    <input type="checkbox" id="eliminar-total" name="eliminar-total">
+                    <label for="eliminar-total">ELIMINAR TOTAL</label>
+                </div>
+            </div>
+        </section>
+
+<footer class="proforma-totals">
+    <div class="total-row">
+        <span class="label">SUBTOTAL S/.:</span> <span class="amount" id="subtotal-amount">0.00</span> </div>
+    <div class="total-row">
+        <span class="label">IGV (18%) S/.:</span> <span class="amount" id="igv-amount">0.00</span> </div>
+    <div class="total-row main-total">
+        <span class="label">TOTAL S/.:</span> <span class="amount" id="total-amount">0.00</span> </div>
+            <div class="form-row-center">
+                 <button type="button" id="print-proforma-button" class="button-secondary">GENERAR PROFORMA</button>
+                  
+                 
+</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

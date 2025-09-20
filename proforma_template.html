@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proforma</title>
+
+    <link rel="stylesheet" href="print_styles.css">
+</head>
+<body>
+    <div class="container page"> <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="Inka Cartón Logo" class="logo" id="print-logo">
+            </div>
+<div class="proforma-info">
+    <div class="proforma-title">
+        PROFORMA: <span id="print-proforma-numero-val"></span>
+    </div>
+    <div class="contact-info">
+        <p><span class="icon"><img src="19.png" alt="Horario" width="20" height="20"></span> <span id="print-empresa-horario">Lunes a viernes de 8:00 a.m. a 4:30 p.m</span></p>
+        <p><span class="icon"><img src="20.png" alt="Horario de atención" width="20" height="20"></span> <span id="print-empresa-telefono-contacto">1:00 p.m. a 2:00 p.m.</span></p>
+        <p><span class="icon"><img src="21.png" alt="Correo" width="20" height="20"></span> <span id="print-empresa-email-contacto">ventas@inkacarton.pe</span></p>
+        <p><span class="icon"><img src="22.png" alt="Web" width="20" height="20"></span> <span id="print-empresa-web-contacto">www.inkacarton.pe</span></p>
+        <p><span class="icon"><img src="23.png" alt="Dirección" width="20" height="20"></span> <span id="print-empresa-direccion-contacto">Av. Mexico 1960 - La Victoria - Lima</span></p>
+    </div>
+</div>
+
+        </header>
+
+        <section class="customer-details">
+            <div class="details-left">
+                <div class="detail-item"><label>RAZON SOCIAL:</label><span class="value" id="print-cliente-razonsocial"></span></div>
+                <div class="detail-item"><label>CONTACTO:</label><span class="value" id="print-cliente-contacto"></span></div>
+                <div class="detail-item"><label>CELULAR:</label><span class="value" id="print-cliente-celular"></span></div>
+                <div class="detail-item"><label>RUC:</label><span class="value" id="print-cliente-ruc"></span></div>
+            </div>
+            <div class="details-right">
+                <div class="detail-item"><label>TIEMPO DE ENTREGA:</label><span class="value" id="print-condiciones-tiempo"></span></div>
+                <div class="detail-item"><label>LUGAR DE ENTREGA:</label><span class="value" id="print-condiciones-lugar"></span></div>
+                <div class="detail-item"><label>FECHA DE EMISIÓN:</label><span class="value" id="print-condiciones-fechaemision"></span></div>
+                <div class="detail-item"><label>EXPIRA EN:</label><span class="value" id="print-condiciones-expira"></span></div>
+            </div>
+        </section>
+
+        <section class="items-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width:8%; vertical-align:middle;">CANTIDAD</th>
+                        <th rowspan="2" style="width:42%; vertical-align:middle;">DESCRIPCIÓN</th>
+                        <th colspan="3" id="print-header-medidas-tipo" style="text-align:center;">MEDIDAS (CM)</th>
+                        <th rowspan="2" style="width:15%; vertical-align:middle;" class="num">P.U.</th>
+                        <th rowspan="2" style="width:15%; vertical-align:middle;" class="num">IMPORTE</th>
+                    </tr>
+                    <tr>
+                        <th style="width:10%; font-size:0.9em; text-align:center;">ANCHO</th>
+                        <th style="width:10%; font-size:0.9em; text-align:center;">LARGO</th>
+                        <th style="width:10%; font-size:0.9em; text-align:center;">ALTO</th>
+                    </tr>
+                </thead>
+
+                <tbody id="print-items-tbody">
+                    </tbody>
+            </table>
+        </section>
+
+<section class="totals totals-grid-layout" id="print-totals-section">
+    <div class="total-item">
+        <div></div> <div></div> <div></div> <div></div> <span class="total-label">SUBTOTAL S/.:</span> <span class="total-value" id="print-subtotal">0.00</span> </div>
+
+    <div class="total-item">
+        <div></div> <div></div> <div></div> <div></div>
+        <span class="total-label">IGV (18%) S/.:</span>
+        <span class="total-value" id="print-igv">0.00</span>
+    </div>
+
+    <div class="total-item total-final">
+        <div></div> <div></div> <div></div> <div></div>
+        <span class="total-label">TOTAL S/.:</span>
+        <span class="total-value" id="print-total">0.00</span>
+    </div>
+</section>
+        
+        <section class="pi-section" id="print-observaciones-section" style="display:none;">
+            <h3>OBSERVACIONES</h3>
+            <div class="pi-observaciones" id="print-observaciones-texto"></div>
+        </section>
+
+        <footer class="conditions"> <h4>CONDICIONES DE VENTA:</h4>
+            <ul>
+                <li>50% de adelanto; 50% restante un día antes de la entrega</li>
+                <li>Precio unitario no incluye el IGV.</li>
+                <li>Se trabaja con una tolerancia de producción del 5% + o - de la cantidad solicitada.</li>
+                <li>Los márgenes de error en las medidas son de hasta 3mm ± (más o menos) por cada lado.</li>
+                <li>Los días se contabilizan a partir del día siguiente de haber enviado la constancia de transferencia.</li>
+                <li>Cuenta corriente en soles BCP: Cartonería Internacional SRL, 193-2642145-0-32 / CCI: 00219300264214503216</li>
+                <li>En caso su pedido sea con cliché o bastidor; la duración del mismo es de 1 año.</li>
+                <li>Cualquier variación de las cantidades o características de esta proforma está sujeta a una nueva cotización.</li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>
